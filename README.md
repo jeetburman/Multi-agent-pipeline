@@ -37,7 +37,16 @@ The planner may pick only some reviewers. The chosen ones run in parallel.
 
 ## Status
 
-The pipeline works on a sample diff. A comparison against a single-agent reviewer on a set of test diffs is still to be done.
+The core pipeline works. It was compared with a single-agent reviewer on 5 small diffs (4 with a planted bug, 1 clean), one run each.
+
+| Version | Complete runs | Bugs caught | Extra findings | Average time |
+|---|---|---|---|---|
+| Single agent | 5 of 5 | 4 of 4 | 0 | 3.1 s |
+| Multi-agent | 4 of 5 | 3 of 3 | 1 | 11.5 s |
+
+One multi-agent run failed and is not counted. On this test set the extra agents showed no benefit and were slower. The set is too small and easy to support a wider conclusion.
+
+Run the comparison with `npx tsx src/evaluate.ts`.
 
 ## Limits
 

@@ -1,0 +1,148 @@
+[
+  {
+    "diff": "01-pagination.diff",
+    "version": "single",
+    "caught": 1,
+    "planted": 1,
+    "extra": 0,
+    "seconds": 2.96,
+    "incomplete": false,
+    "findings": [
+      {
+        "file": "src/paginate.ts",
+        "line": 3,
+        "severity": "high",
+        "explanation": "The slice end index is calculated as 'start + size - 1', which excludes the last element of the requested page. It should be 'start + size'."
+      }
+    ]
+  },
+  {
+    "diff": "02-save-order.diff",
+    "version": "single",
+    "caught": 1,
+    "planted": 1,
+    "extra": 0,
+    "seconds": 2.87,
+    "incomplete": false,
+    "findings": [
+      {
+        "file": "src/orders.ts",
+        "line": 4,
+        "severity": "high",
+        "explanation": "The database operation 'db.orders.create' is asynchronous but is not awaited, which may lead to race conditions or the function returning before the database operation completes."
+      }
+    ]
+  },
+  {
+    "diff": "02-save-order.diff",
+    "version": "multi",
+    "caught": 1,
+    "planted": 1,
+    "extra": 0,
+    "seconds": 24.811,
+    "incomplete": false,
+    "findings": [
+      {
+        "file": "src/orders.ts",
+        "line": 4,
+        "severity": "high",
+        "explanation": "The database operation db.orders.create is asynchronous but is not awaited. This means the function will return success before the database operation completes, and any potential errors during the database write will be unhandled and cause an unhandled promise rejection."
+      }
+    ]
+  },
+  {
+    "diff": "03-mailer.diff",
+    "version": "single",
+    "caught": 1,
+    "planted": 1,
+    "extra": 0,
+    "seconds": 2.923,
+    "incomplete": false,
+    "findings": [
+      {
+        "file": "src/mailer.ts",
+        "line": 4,
+        "severity": "high",
+        "explanation": "Hardcoded API key detected. Sensitive credentials should be stored in environment variables or a secure secret management system."
+      }
+    ]
+  },
+  {
+    "diff": "03-mailer.diff",
+    "version": "multi",
+    "caught": 1,
+    "planted": 1,
+    "extra": 0,
+    "seconds": 11.583,
+    "incomplete": false,
+    "findings": [
+      {
+        "file": "src/mailer.ts",
+        "line": 4,
+        "severity": "high",
+        "explanation": "Hardcoded API key detected. This secret should be stored in environment variables or a secure secret management system."
+      }
+    ]
+  },
+  {
+    "diff": "04-delete-post.diff",
+    "version": "single",
+    "caught": 1,
+    "planted": 1,
+    "extra": 0,
+    "seconds": 4.411,
+    "incomplete": false,
+    "findings": [
+      {
+        "file": "src/posts.ts",
+        "line": 5,
+        "severity": "high",
+        "explanation": "The delete endpoint lacks authorization checks to ensure the authenticated user owns the post they are attempting to delete, leading to an Insecure Direct Object Reference (IDOR) vulnerability."
+      }
+    ]
+  },
+  {
+    "diff": "04-delete-post.diff",
+    "version": "multi",
+    "caught": 1,
+    "planted": 1,
+    "extra": 0,
+    "seconds": 4.666,
+    "incomplete": false,
+    "findings": [
+      {
+        "file": "src/posts.ts",
+        "line": 5,
+        "severity": "high",
+        "explanation": "The delete operation lacks authorization checks. While requireLogin ensures the user is authenticated, it does not verify if the authenticated user owns the post being deleted, allowing any logged-in user to delete any post."
+      }
+    ]
+  },
+  {
+    "diff": "05-format-price.diff",
+    "version": "single",
+    "caught": 0,
+    "planted": 0,
+    "extra": 0,
+    "seconds": 2.25,
+    "incomplete": false,
+    "findings": []
+  },
+  {
+    "diff": "05-format-price.diff",
+    "version": "multi",
+    "caught": 0,
+    "planted": 0,
+    "extra": 1,
+    "seconds": 4.768,
+    "incomplete": false,
+    "findings": [
+      {
+        "file": "src/price.ts",
+        "line": 1,
+        "severity": "medium",
+        "explanation": "The function formatPrice is exported but lacks corresponding unit tests to verify currency formatting logic, edge cases like zero, or negative values."
+      }
+    ]
+  }
+]
